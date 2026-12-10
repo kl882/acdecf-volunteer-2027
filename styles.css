@@ -524,6 +524,46 @@ h1 span {
   text-decoration: none;
 }
 
+.form-qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid rgba(232, 201, 121, 0.3);
+}
+
+.form-qr img {
+  width: 104px;
+  height: 104px;
+  padding: 5px;
+  background: var(--white);
+}
+
+.form-qr strong,
+.form-qr span {
+  display: block;
+}
+
+.form-qr strong {
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.form-qr p {
+  margin: 4px 0 7px;
+  color: rgba(255, 253, 248, 0.65);
+  font-size: 11px;
+}
+
+.form-qr span {
+  max-width: 190px;
+  overflow-wrap: anywhere;
+  color: rgba(255, 253, 248, 0.48);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+}
+
 .form-card {
   padding: 50px;
   border-radius: 2px;
