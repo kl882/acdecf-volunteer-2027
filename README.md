@@ -2,7 +2,7 @@
 
 公开地址：
 
-`https://kl882.github.io/acdecf-volunteer-2027/`
+`https://raw.githack.com/kl882/acdecf-volunteer-2027/main/`
 
 报名表使用 FormSubmit，将提交内容发送至 `contact@acdecf.org`。
 
