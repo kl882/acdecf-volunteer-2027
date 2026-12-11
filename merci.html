@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#7a1418" />
-    <title>报名已提交 | 2027 香街春节游行志愿者</title>
+    <title>提交成功 | 2027 香街春节游行志愿者</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./thanks-style.css" />
   </head>
@@ -12,7 +12,7 @@
     <main class="thanks">
       <div class="thanks__mark" aria-hidden="true">✓</div>
       <p class="label">Merci · 谢谢</p>
-      <h1 id="thanks-title">报名已提交</h1>
+      <h1 id="thanks-title">提交成功</h1>
       <p class="thanks__fr">Votre candidature a bien été envoyée.</p>
       <p id="thanks-message">
         组委会将在 <strong>2027 年 1 月 25 日前</strong>联系入选志愿者。
@@ -26,10 +26,10 @@
     </main>
     <script>
       if (new URLSearchParams(window.location.search).get("delivery") === "pending") {
-        document.title = "报名请求已发送 | 2027 香街春节游行志愿者";
-        document.getElementById("thanks-title").textContent = "报名请求已发送";
+        document.title = "提交成功 | 2027 香街春节游行志愿者";
+        document.getElementById("thanks-title").textContent = "提交成功";
         document.getElementById("thanks-message").textContent =
-          "提交请求已经发送，但网络未能及时返回确认。为避免重复报名，请不要再次提交。如担心未送达，可发邮件至 contact@acdecf.org 核实。";
+          "报名信息已经发送，但网络确认返回较慢。为避免重复报名，请不要再次提交。如担心未送达，可发邮件至 contact@acdecf.org 核实。";
       }
     </script>
   </body>
