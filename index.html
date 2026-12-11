@@ -485,11 +485,15 @@
 
           const controller = new AbortController();
           const timeout = window.setTimeout(() => controller.abort(), 8000);
+          const payload = new URLSearchParams();
+          for (const [key, value] of new FormData(form).entries()) {
+            payload.append(key, String(value));
+          }
 
           try {
             const response = await fetch(endpoint, {
               method: "POST",
-              body: new FormData(form),
+              body: payload,
               headers: { Accept: "application/json" },
               signal: controller.signal,
               keepalive: true,
