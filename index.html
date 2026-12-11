@@ -227,6 +227,7 @@
 
           <form
             class="form-card"
+            id="volunteer-form"
             action="https://formsubmit.co/232568e50a7e5e0581184f8218de0a85"
             method="POST"
             accept-charset="UTF-8"
@@ -400,7 +401,9 @@
               33 rue de la Haie Coq, 93300 Aubervilliers。
             </p>
 
-            <button class="submit-button" type="submit">
+            <div class="submit-status" id="submit-status" role="status" aria-live="polite" hidden></div>
+
+            <button class="submit-button" id="submit-button" type="submit">
               <span>提交报名</span>
               <span>Envoyer ma candidature</span>
             </button>
@@ -421,5 +424,98 @@
         <a href="mailto:contact@acdecf.org">contact@acdecf.org</a>
       </div>
     </footer>
+    <script>
+      (() => {
+        const form = document.getElementById("volunteer-form");
+        const button = document.getElementById("submit-button");
+        const status = document.getElementById("submit-status");
+        const endpoint =
+          "https://formsubmit.co/ajax/232568e50a7e5e0581184f8218de0a85";
+        let submitting = false;
+
+        const showStatus = (message, state) => {
+          status.hidden = false;
+          status.dataset.state = state;
+          status.textContent = message;
+        };
+
+        const resetButton = () => {
+          submitting = false;
+          button.disabled = false;
+          button.querySelector("span:first-child").textContent = "提交报名";
+        };
+
+        form.addEventListener(
+          "invalid",
+          () => {
+            showStatus(
+              "请检查所有标有 * 的必填项，包括底部的三个确认框后再提交。",
+              "error",
+            );
+          },
+          true,
+        );
+
+        button.addEventListener("click", (event) => {
+          if (form.checkValidity()) return;
+          event.preventDefault();
+          showStatus(
+            "请检查所有标有 * 的必填项，包括底部的三个确认框后再提交。",
+            "error",
+          );
+          form.reportValidity();
+        });
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (submitting) return;
+
+          if (!navigator.onLine) {
+            showStatus("当前网络未连接，请恢复网络后重新提交。", "error");
+            return;
+          }
+
+          submitting = true;
+          showStatus(
+            "正在提交报名，请稍候并不要重复点击提交按钮。",
+            "sending",
+          );
+          button.disabled = true;
+          button.querySelector("span:first-child").textContent = "正在提交…";
+
+          const controller = new AbortController();
+          const timeout = window.setTimeout(() => controller.abort(), 8000);
+
+          try {
+            const response = await fetch(endpoint, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" },
+              signal: controller.signal,
+              keepalive: true,
+            });
+
+            if (!response.ok) {
+              throw new Error(`FormSubmit returned HTTP ${response.status}`);
+            }
+
+            window.location.assign("./merci.html");
+          } catch (error) {
+            if (error.name === "AbortError") {
+              window.location.assign("./merci.html?delivery=pending");
+              return;
+            }
+
+            showStatus(
+              "提交失败，请检查网络后重试；不要连续重复点击。",
+              "error",
+            );
+            resetButton();
+          } finally {
+            window.clearTimeout(timeout);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

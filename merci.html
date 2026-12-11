@@ -12,9 +12,9 @@
     <main class="thanks">
       <div class="thanks__mark" aria-hidden="true">✓</div>
       <p class="label">Merci · 谢谢</p>
-      <h1>报名已提交</h1>
+      <h1 id="thanks-title">报名已提交</h1>
       <p class="thanks__fr">Votre candidature a bien été envoyée.</p>
-      <p>
+      <p id="thanks-message">
         组委会将在 <strong>2027 年 1 月 25 日前</strong>联系入选志愿者。
         岗前培训将以线上方式于 2027 年 1 月下旬举行，具体时间与会议链接将另行通知。
       </p>
@@ -24,5 +24,13 @@
       </p>
       <a class="button button--outline" href="./index.html">返回招募主页</a>
     </main>
+    <script>
+      if (new URLSearchParams(window.location.search).get("delivery") === "pending") {
+        document.title = "报名请求已发送 | 2027 香街春节游行志愿者";
+        document.getElementById("thanks-title").textContent = "报名请求已发送";
+        document.getElementById("thanks-message").textContent =
+          "提交请求已经发送，但网络未能及时返回确认。为避免重复报名，请不要再次提交。如担心未送达，可发邮件至 contact@acdecf.org 核实。";
+      }
+    </script>
   </body>
 </html>
